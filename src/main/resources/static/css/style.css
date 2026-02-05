@@ -1,0 +1,199 @@
+.well {
+  padding: 25px;
+  background-color: transparent;
+  /*border-radius: 5px;*/
+  font-family: "Courier 10 Pitch", serif;
+  font-size: 500%;
+  text-shadow: 1px 1px 1px;
+  -webkit-text-stroke: 2px black;
+  text-align: center;
+  color: gold;
+}
+
+.winnerIs {
+  /*padding: 15px;*/
+  background-color: transparent;
+  text-align: center;
+  /*border-radius: 5px;*/
+  font-family: "Courier 10 Pitch", serif;
+  font-size: 100px;
+  text-shadow: 1px 1px 1px;
+  -webkit-text-stroke: 2px black;
+  color: gold;
+}
+
+.millionPrize {
+  /*height: auto;*/
+  text-align: center;
+  width: 500px;
+  color: white;
+  font-size: 660%;
+  font-weight: bold;
+
+
+}
+
+.mainBackground {
+  background-image: url("../images/jackpotdraw/mainBack.png");
+  background-position: left;
+  background-size: 800px 350px;
+  padding-top: 250px;
+  padding-bottom: 250px;
+  -webkit-text-stroke: 2px black;
+  background-repeat: no-repeat;
+
+}
+.show {
+  opacity: 1;
+  transition: opacity 1s linear;
+  -webkit-transition: opacity 1s linear;
+  -moz-transition: opacity 1s linear;
+  -o-transition: opacity 1s linear;
+}
+.blink_me {
+  animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.emptybellow {
+  padding-bottom: 300px;
+}
+
+.space {
+  padding: 25px;
+  background-color: red;
+  color: red;
+  border-radius: 5px;
+}
+
+ .divider{
+   width: 30px;
+   height:auto;
+   display:inline-block;
+ }
+
+.btn-group-justified {
+  margin: 0 auto;
+}
+
+.btnDraw {
+  background-color: white;
+  border: gray;
+  color: red;
+  padding: 15px 32px;
+  text-align: center;
+  -webkit-text-stroke: 0.2px black;
+  display: inline-block;
+  height: 100px;
+  width: 50%;
+  font-size: 50px;
+  border-radius: 25px;
+
+}
+
+.slotMachine .slot{
+  height:100px;
+  background-position-x: 55%;
+  background-repeat: no-repeat;
+}
+
+/*
+ * Header
+ */
+.header-line {
+  width: 100%;
+  position: absolute;
+  height: 10px;
+  background-color: #A48E4E;
+  top: 0px;
+}
+
+header {
+  margin-top: 10px;
+  background-color: #DCD293;
+  border-bottom: 10px solid #66D4FF;
+  border-top: 20px dashed #A48E4E;
+  padding: 2em;
+  color:#333;
+  font-size: 25px;
+  text-align: center;
+}
+
+header a {
+  color: #6C5726;
+  font-weight: 700;
+}
+
+/*
+ * Airlines
+ */
+#plane {
+  width: 100%;
+  float: right;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom left;
+
+}
+
+#plane .content {
+  width: 100%;
+  float: left;
+  font-size: 50px;
+  font-weight: 300;
+  line-height: 42px;
+  margin-top: 30px;
+  text-align: center;
+}
+
+
+
+#plane .content, footer .content{
+  font-size: 70px;
+  font-weight: 300;
+  line-height: 80px;
+}
+
+
+
+#planeMachine {
+  height: 67px;
+  overflow: hidden;
+  display: inline-block;
+  text-align: center;
+}
+
+/*
+ * Footer
+ */
+footer{
+  width:100%;
+  background-color: #6C5726;
+  border-top: 20px dashed #A48E4E;
+  height: 180px;
+  padding-top: 40px;
+  text-align: center;
+  color: #DCD293;
+}
+
+#textMachine {
+  width:520px;
+  height: 67px;
+  overflow: hidden;
+  display: inline-block;
+  text-align: left;
+}
+
+.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}

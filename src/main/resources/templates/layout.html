@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.thymeleaf.org/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">
+        Library Management System
+    </title>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" th:href="@{/images/favicon-32x32.png}" sizes="32x32"/>
+    <link rel="icon" type="image/png" th:href="@{/images/favicon-16x16.png}" sizes="16x16"/>
+
+    <!-- Vendor CSS -->
+    <link th:href="@{/vendors/bootstrap/dist/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/vendors/font-awesome/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link th:href="@{/vendors/nprogress/nprogress.css}" rel="stylesheet"/>
+    <link th:href="@{/vendors/iCheck/skins/flat/green.css}" rel="stylesheet"/>
+    <link th:href="@{/build/css/custom.css}" rel="stylesheet"/>
+
+    <!-- Page-specific header -->
+    <div layout:fragment="page_header"></div>
+</head>
+
+
+<body class="nav-md">
+<div class="container body">
+    <div class="main_container">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="col-md-3 left_col">
+            <div class="left_col scroll-view">
+
+                <!-- Logo / Title -->
+                <div class="navbar nav_title" style="border: 0;">
+                    <a th:href="@{/}" class="site_title">
+                        <i class="fa fa-book"></i> <span>Library</span>
+                    </a>
+                </div>
+                <div class="clearfix"></div>
+
+                <!-- QUICK PROFILE -->
+                <div class="profile clearfix">
+                    <div class="profile_pic">
+                        <img th:src="@{/images/avatar.png}" class="img-circle profile_img" alt="User"/>
+                    </div>
+                    <div class="profile_info">
+                        <span>Welcome,</span>
+                        <h2>[[${#authentication.name}]]</h2>
+                    </div>
+                </div>
+
+                <br/>
+
+                <!-- SIDEBAR MENU -->
+                <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                    <div class="menu_section">
+                        <h3>Menu</h3>
+                        <ul class="nav side-menu">
+
+                            <li>
+                                <a th:href="@{/}">
+                                    <i class="fa fa-home"></i> Dashboard
+                                </a>
+                            </li>
+
+                            <li>
+                                <a><i class="fa fa-book"></i> Catalog <span class="fa fa-chevron-down"></span></a>
+                                <ul class="nav child_menu">
+                                    <li><a th:href="@{/books}">Books</a></li>
+                                    <li><a th:href="@{/authors}">Authors</a></li>
+                                </ul>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+                <!-- /SIDEBAR MENU -->
+
+                <!-- FOOTER BUTTONS -->
+
+                <!-- /FOOTER BUTTONS -->
+            </div>
+        </div>
+        <!-- /LEFT SIDEBAR -->
+
+
+        <!-- TOP NAVIGATION -->
+        <div class="top_nav">
+            <div class="nav_menu">
+                <nav>
+
+                    <div class="nav toggle">
+                        <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                    </div>
+
+                    <ul class="nav navbar-nav navbar-right">
+                        <li>
+                            <a href="javascript:;" class="user-profile dropdown-toggle" data-toggle="dropdown">
+                                <img th:src="@{/images/avatar.png}" alt=""/>
+                                [[${#authentication.name}]]
+                                <span class="fa fa-angle-down"></span>
+                            </a>
+                            <ul class="dropdown-menu pull-right">
+                                <li><a th:href="@{/profile}">Profile</a></li>
+                                <li>
+                                    <form th:action="@{/logout}" method="post" style="display:inline;">
+                                        <input type="hidden"
+                                               th:name="${_csrf.parameterName}"
+                                               th:value="${_csrf.token}"/>
+
+                                        <button type="submit" class="btn btn-link" style="padding: 0;">
+                                            <i class="fa fa-sign-out pull-right"></i> Log Out
+                                        </button>
+                                    </form>
+                                </li>
+
+                            </ul>
+                        </li>
+                    </ul>
+
+                </nav>
+            </div>
+        </div>
+        <!-- /TOP NAVIGATION -->
+
+
+        <!-- MAIN CONTENT -->
+        <div class="right_col" role="main">
+            <div layout:fragment="content">
+                <!-- default fallback content -->
+                <h1>Library Management System</h1>
+                <p>Welcome to the dashboard.</p>
+            </div>
+        </div>
+        <!-- /MAIN CONTENT -->
+
+
+        <!-- FOOTER -->
+        <footer th:replace="~{footer :: footer}"></footer>
+        <!-- /FOOTER -->
+
+    </div>
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script th:src="@{/vendors/jquery/dist/jquery.min.js}"></script>
+<script th:src="@{/vendors/bootstrap/dist/js/bootstrap.min.js}"></script>
+<script th:src="@{/vendors/nprogress/nprogress.js}"></script>
+<script th:src="@{/build/js/custom.js}"></script>
+
+<!-- Page-specific JS -->
+<div layout:fragment="additional_scripts"></div>
+
+</body>
+</html>

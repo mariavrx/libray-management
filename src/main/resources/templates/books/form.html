@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.thymeleaf.org"
+      layout:decorate="~{layout}">
+<head>
+    <title>Book</title>
+</head>
+<body>
+<div layout:fragment="content" class="right_col" role="main">
+    <div class="page-title">
+        <div class="title_left">
+            <h3 th:text="*{sid} == null ? 'New Book' : 'Edit Book'">Book</h3>
+        </div>
+        <div class="title_right text-right">
+            <a class="btn btn-default" th:href="@{/books}">
+                <i class="fa fa-arrow-left"></i> Back to Books
+            </a>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="row">
+        <div class="col-md-8 col-sm-10 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Book Details</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+
+                    <form th:action="@{/books}"
+                          th:object="${book}"
+                          method="post"
+                          class="form-horizontal form-label-left">
+
+                        <!-- Hidden PK for update -->
+                        <input type="hidden" th:field="*{sid}"/>
+
+                        <!-- CSRF -->
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <!-- Title -->
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-12">
+                                Title <span class="required">*</span>
+                            </label>
+                            <div class="col-md-7 col-sm-7 col-xs-12">
+                                <input type="text"
+                                       th:field="*{title}"
+                                       class="form-control"
+                                       required="required"
+                                       placeholder="Book title"/>
+                            </div>
+                        </div>
+
+                        <!-- ISBN -->
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-12">
+                                ISBN
+                            </label>
+                            <div class="col-md-7 col-sm-7 col-xs-12">
+                                <input type="text"
+                                       th:field="*{isbn}"
+                                       class="form-control"
+                                       placeholder="ISBN"/>
+                            </div>
+                        </div>
+
+                        <!-- Publication Date -->
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-12">
+                                Publication Date
+                            </label>
+                            <div class="col-md-4 col-sm-4 col-xs-12">
+                                <input type="date"
+                                       th:field="*{publicationDate}"
+                                       class="form-control"/>
+                            </div>
+                        </div>
+
+                        <!-- Author -->
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-12">
+                                Author <span class="required">*</span>
+                            </label>
+                            <div class="col-md-7 col-sm-7 col-xs-12">
+                                <select name="authorId" class="form-control" required>
+                                    <option value="">-- Select author --</option>
+                                    <option th:each="a : ${authors}"
+                                            th:value="${a.sid}"
+                                            th:text="${a.firstName + ' ' + a.lastName}"
+                                            th:selected="${book.author != null} ? ${a.sid} == ${book.author.sid} : false">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="ln_solid"></div>
+                        <div class="form-group">
+                            <div class="col-md-7 col-sm-7 col-xs-12 col-md-offset-3">
+                                <a class="btn btn-default" th:href="@{/books}">Cancel</a>
+                                <button type="submit" class="btn btn-success">Save</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div> <!-- x_content -->
+            </div> <!-- x_panel -->
+        </div>
+    </div>
+</div>
+
+<div layout:fragment="additional_scripts">
+    <!-- page-specific JS -->
+</div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Library | Login</title>
+
+    <link rel="icon" type="/image/png" sizes="32x32"
+          th:href="@{/images/favicon-32x32.png}">
+    <link rel="icon" type="/image/png" sizes="96x96"
+          th:href="@{/images/favicon-96x96.png}">
+    <link rel="icon" type="/image/png" sizes="16x16"
+          th:href="@{/favicon-16x16.png}">
+
+    <!-- Bootstrap -->
+    <link th:href="@{/vendors/bootstrap/dist/css/bootstrap.min.css}"
+          rel="stylesheet">
+    <!-- Font Awesome -->
+    <link th:href="@{/vendors/font-awesome/css/font-awesome.min.css}"
+          rel="stylesheet">
+    <!-- NProgress -->
+    <link th:href="@{/vendors/nprogress/nprogress.css}"
+          rel="stylesheet">
+    <!-- Animate.css -->
+    <link th:href="@{/vendors/animate.css/animate.min.css}"
+          rel="stylesheet">
+
+    <!-- Custom Theme Style -->
+    <link th:href="@{/build/css/custom.min.css}" rel="stylesheet">
+</head>
+
+<body class="login">
+<div>
+    <a class="hiddenanchor" id="signup"></a>
+    <a class="hiddenanchor" id="signin"></a>
+
+    <div class="login_wrapper">
+        <div class="animate form login_form">
+            <section class="login_content">
+
+                <!-- Logo (optional: replace with your own) -->
+                <img alt="Library Management" id="logo"
+                     th:src="@{/images/library_logo.png}" />
+
+                <form th:action="@{/login}" method="post">
+                    <h1>Login</h1>
+
+                    <!-- Error message from Spring Security -->
+                    <p th:if="${param.error}" style="color: red;">
+                        Invalid username or password.
+                    </p>
+
+                    <!-- CSRF token (required when CSRF is enabled) -->
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}"/>
+
+                    <div>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Username"
+                               name="username"
+                               required
+                               autocomplete="off"/>
+                    </div>
+                    <div>
+                        <input type="password"
+                               class="form-control"
+                               name="password"
+                               placeholder="Password"
+                               required
+                               autocomplete="off"/>
+                    </div>
+                    <div style="padding-left: 98px;">
+                        <input type="submit"
+                               class="btn btn-large btn-success"
+                               value="Login"/>
+                    </div>
+
+                    <br/>
+                    <div class="clearfix"></div>
+                    <div class="separator">
+                        <div class="clearfix"></div>
+                        <br/>
+
+                        <div>
+                            <h1>Library Management System</h1>
+                            <p>
+                                2025 &copy; All Rights Reserved.
+                                Maria Vracha
+                            </p>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.thymeleaf.org"
+      layout:decorate="~{layout}">
+<head>
+    <title>Author</title>
+</head>
+<body>
+<div layout:fragment="content" class="right_col" role="main">
+    <div class="page-title">
+        <div class="title_left">
+            <h3 th:text="*{sid} == null ? 'New Author' : 'Edit Author'">Author</h3>
+        </div>
+        <div class="title_right text-right">
+            <a class="btn btn-default" th:href="@{/authors}">
+                <i class="fa fa-arrow-left"></i> Back to Authors
+            </a>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="row">
+        <div class="col-md-6 col-sm-8 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Author Details</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+
+                    <form th:action="@{/authors}"
+                          th:object="${author}"
+                          method="post"
+                          class="form-horizontal form-label-left">
+
+                        <!-- Hidden PK (sid) for EDIT -->
+                        <input type="hidden" th:field="*{sid}"/>
+
+                        <!-- CSRF -->
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <!-- First Name -->
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-12">
+                                First Name <span class="required">*</span>
+                            </label>
+                            <div class="col-md-7 col-sm-7 col-xs-12">
+                                <input type="text"
+                                       th:field="*{firstName}"
+                                       class="form-control"
+                                       required="required"
+                                       placeholder="First name"/>
+                            </div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="form-group">
+                            <label class="control-label col-md-3 col-sm-3 col-xs-12">
+                                Last Name <span class="required">*</span>
+                            </label>
+                            <div class="col-md-7 col-sm-7 col-xs-12">
+                                <input type="text"
+                                       th:field="*{lastName}"
+                                       class="form-control"
+                                       required="required"
+                                       placeholder="Last name"/>
+                            </div>
+                        </div>
+
+                        <div class="ln_solid"></div>
+                        <div class="form-group">
+                            <div class="col-md-7 col-sm-7 col-xs-12 col-md-offset-3">
+                                <a class="btn btn-default" th:href="@{/authors}">Cancel</a>
+                                <button type="submit" class="btn btn-success">Save</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div> <!-- x_content -->
+            </div> <!-- x_panel -->
+        </div>
+    </div>
+</div>
+
+<div layout:fragment="additional_scripts">
+    <!-- page-specific JS -->
+</div>
+</body>
+</html>

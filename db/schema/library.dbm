@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CAUTION: Do not modify this file unless you know what you are doing.
+ Unexpected results may occur if the code is changed deliberately.
+-->
+<dbmodel pgmodeler-ver="1.2.0" use-changelog="false" max-obj-count="4"
+	 gen-disabled-objs-code="false" show-sys-schemas-rects="true"
+	 last-position="0,34" last-zoom="1.15"
+	 default-schema="public" default-owner="postgres"
+	 layers="Default layer"
+	 active-layers="0"
+	 layer-name-colors="#000000"
+	 layer-rect-colors="#b4b4b4"
+	 show-layer-names="false" show-layer-rects="false">
+<database name="new_database" is-template="false" allow-conns="true">
+</database>
+
+<schema name="public" layers="0" fill-color="#e1e1e1" name-color="#000000" sql-disabled="true">
+</schema>
+
+<schema name="library" layers="0" rect-visible="true" fill-color="#e1e1e1" name-color="#31363b">
+	<role name="postgres"/>
+</schema>
+
+<table name="authors" layers="0" collapse-mode="2" max-obj-count="3" z-value="0">
+	<schema name="library"/>
+	<role name="postgres"/>
+	<position x="280" y="180"/>
+	<column name="sid" not-null="true">
+		<type name="bigserial" length="0"/>
+	</column>
+	<column name="first_name" not-null="true">
+		<type name="varchar" length="60"/>
+	</column>
+	<column name="last_name" not-null="true">
+		<type name="varchar" length="60"/>
+	</column>
+	<constraint name="author_pk" type="pk-constr" table="library.authors">
+		<columns names="sid" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<index name="idx_author_last_name" table="library.authors"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
+	 index-type="btree" factor="0">
+		<idxelement use-sorting="false">
+			<column name="last_name"/>
+		</idxelement>
+</index>
+
+<table name="books" layers="0" collapse-mode="2" max-obj-count="6" z-value="0">
+	<schema name="library"/>
+	<role name="postgres"/>
+	<position x="860" y="180"/>
+	<column name="sid" not-null="true">
+		<type name="bigserial" length="0"/>
+	</column>
+	<column name="title" not-null="true">
+		<type name="varchar" length="255"/>
+	</column>
+	<column name="isbn" not-null="true">
+		<type name="varchar" length="20"/>
+	</column>
+	<column name="publication_date">
+		<type name="date" length="0"/>
+	</column>
+	<column name="author_sid" not-null="true">
+		<type name="bigint" length="0"/>
+	</column>
+	<constraint name="book_isbn_unique" type="uq-constr" table="library.books">
+		<columns names="isbn" ref-type="src-columns"/>
+	</constraint>
+	<constraint name="book_pk" type="pk-constr" table="library.books">
+		<columns names="sid" ref-type="src-columns"/>
+	</constraint>
+</table>
+
+<index name="idx_book_title" table="library.books"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
+	 index-type="btree" factor="0">
+		<idxelement use-sorting="false">
+			<column name="title"/>
+		</idxelement>
+</index>
+
+<index name="idx_isbn" table="library.books"
+	 concurrent="false" unique="false" fast-update="false" buffering="false" nulls-not-distinct="false"
+	 index-type="btree" factor="0">
+		<idxelement use-sorting="false">
+			<column name="isbn"/>
+		</idxelement>
+</index>
+
+<constraint name="fk_book_author" type="fk-constr" comparison-type="MATCH SIMPLE"
+	 upd-action="CASCADE" del-action="RESTRICT" ref-table="library.authors" table="library.books">
+	<columns names="author_sid" ref-type="src-columns"/>
+	<columns names="sid" ref-type="dst-columns"/>
+</constraint>
+
+<relationship name="rel_book_author" type="relfk" layers="0"
+	 src-table="library.books"
+	 dst-table="library.authors" reference-fk="fk_book_author"
+	 src-required="false" dst-required="true">
+	<label ref-type="name-label">
+		<position x="0" y="0"/>
+	</label>
+</relationship>
+
+</dbmodel>
